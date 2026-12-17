@@ -11,20 +11,24 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn -B clean package -DskipTests'
+                dir('querysence-back') {
+                    sh 'mvn -B clean package -DskipTests'
+                }
             }
         }
 
         stage('Test') {
             steps {
-                sh 'mvn -B test'
+                dir('querysence-back') {
+                    sh 'mvn -B test'
+                }
             }
         }
     }
 
     post {
         success {
-            archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            archiveArtifacts artifacts: 'querysence-back/target/*.jar', fingerprint: true
         }
     }
 }
